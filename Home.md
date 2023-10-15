@@ -16,16 +16,16 @@
 
 4. Run the following command to start the docker container. This will start the docker container, installs all the packages required for running the project.
 
-    docker-compose up -d --build
+    ``` docker-compose up -d --build ```
 
 5. Once you have verfied that the docker containers are up, Run the following commands inside the project folder:
 
-    docker-compose exec web bash
-    python manage.py migrate
+    ```docker-compose exec web bash```
+    ```python manage.py migrate```
 
 6. The above 2 commands logs into web container and runs the necessary migrations to setup the project. Post the above command execution, Run the following command within web container:
 
-    python manage.py createsuperuser
+    ```python manage.py createsuperuser```
 
  Enter the username, email and password for the django admin.
 
@@ -37,14 +37,14 @@
 
 9. Once the above steps are completed, you can hit the vector generation API using Postman app or using the following commands:
 
-    curl -X POST http://localhost:8000/api/auth/login/ \
-        -H "Content-Type: application/json" \
-        -d '{"email": "<username created in django admin>", "password": "<password created in django admin>"}'
+    ```curl -X POST http://localhost:8000/api/auth/login/ \```
+        ```-H "Content-Type: application/json" \```
+        ```-d '{"email": "<username created in django admin>", "password": "<password created in django admin>"}'```
 
 10. This command gives you a python dictionary with refresh and access token. Copy the access token, and run the following command to get the input vectors:
 
-    curl http://localhost:8000/api/get_input_vector/?input_sentence=What%20is%20the%20score%20today \
-        -H "Authorization: Bearer <Access token>"
+    ```curl http://localhost:8000/api/get_input_vector/?input_sentence=What%20is%20the%20score%20today \```
+        ```-H "Authorization: Bearer <Access token>"```
 
 
 
