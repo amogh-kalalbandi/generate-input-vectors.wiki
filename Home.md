@@ -8,43 +8,43 @@
 
 ### Steps to setup this project in local:
 
-1. This document assumes that you have forked the project and cloned to your local computer.
+-- This document assumes that you have forked the project and cloned to your local computer.
 
-2. Create a new .env file in server folder. Copy the contents of env.example file in server folder to .env file. fill postgres as value to POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD.
+-- Create a new .env file in server folder. Copy the contents of env.example file in server folder to .env file. fill postgres as value to POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD.
 
-3. Create a 50 character random string with special characters and fill the DJANGO_SECRET_KEY value with it.
+-- Create a 50 character random string with special characters and fill the DJANGO_SECRET_KEY value with it.
 
-4. Run the following command to start the docker container. This will start the docker container, installs all the packages required for running the project.
+-- Run the following command to start the docker container. This will start the docker container, installs all the packages required for running the project.
 
-    ``` docker-compose up -d --build ```
+    docker-compose up -d --build
 
-5. Once you have verfied that the docker containers are up, Run the following commands inside the project folder:
+-- Once you have verfied that the docker containers are up, Run the following commands inside the project folder:
 
-    ```docker-compose exec web bash```
-    ```python manage.py migrate```
+    docker-compose exec web bash
+    python manage.py migrate
 
-6. The above 2 commands logs into web container and runs the necessary migrations to setup the project. Post the above command execution, Run the following command within web container:
+-- The above 2 commands logs into web container and runs the necessary migrations to setup the project. Post the above command execution, Run the following command within web container:
 
-    ```python manage.py createsuperuser```
+    python manage.py createsuperuser
 
- Enter the username, email and password for the django admin.
+    Enter the username, email and password for the django admin.
 
-7. Once the super user is created, Redirect to following URL in your browser:
+-- Once the super user is created, Redirect to following URL in your browser:
 
-    http://localhost:8000/admin/
+ http://localhost:8000/admin/
 
-8. Enter the username and password of the superuser you created in the previous step. Once logged in, click on the Users model on the home page and create a new user which will help in our further steps. (remember the password entered).
+-- Enter the username and password of the superuser you created in the previous step. Once logged in, click on the Users model on the home page and create a new user which will help in our further steps. (remember the password entered).
 
-9. Once the above steps are completed, you can hit the vector generation API using Postman app or using the following commands:
+-- Once the above steps are completed, you can hit the vector generation API using Postman app or using the following commands:
 
-    ```curl -X POST http://localhost:8000/api/auth/login/ \```
-        ```-H "Content-Type: application/json" \```
-        ```-d '{"email": "<username created in django admin>", "password": "<password created in django admin>"}'```
+    curl -X POST http://localhost:8000/api/auth/login/ \
+        -H "Content-Type: application/json" \
+        -d '{"email": "<username created in django admin>", "password": "<password created in django admin>"}'
 
-10. This command gives you a python dictionary with refresh and access token. Copy the access token, and run the following command to get the input vectors:
+-- This command gives you a python dictionary with refresh and access token. Copy the access token, and run the following command to get the input vectors:
 
-    ```curl http://localhost:8000/api/get_input_vector/?input_sentence=What%20is%20the%20score%20today \```
-        ```-H "Authorization: Bearer <Access token>"```
+    curl http://localhost:8000/api/get_input_vector/?input_sentence=What%20is%20the%20score%20today \
+        -H "Authorization: Bearer <Access token>"
 
 
 
