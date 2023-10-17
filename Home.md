@@ -46,7 +46,7 @@
     curl http://localhost:8000/api/get_input_vector/?input_sentence=What%20is%20the%20score%20today \
         -H "Authorization: Bearer <Access token>"
 
--- If you want to run the tests written tests.py file in the respective apps, you can run the following commands:
+-- If you want to run the tests written in tests.py file in the respective apps, you can run the following commands:
 
     python manage.py test apps/auth
     python manage.py test apps/vector_gen
